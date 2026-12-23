@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('bt_theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <title>Eximio</title>
+    <meta name="application-name" content="Eximio" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#E9E8E3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181A1F" media="(prefers-color-scheme: dark)" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="/style.css?v=1" />
+  </head>
+  <body class="min-h-screen">
+    <div id="signin-problem" class="sp-screen" role="main" aria-labelledby="sp-title" hidden="">
+      <div class="sp-col">
+        <p class="sp-brand">
+          <span class="exi-mark exi-mark--twotone" style="width: 36px; height: 36px; display: inline-flex"
+            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+              <rect class="exi-bar" x="7" y="42" width="9" height="13" rx="4.5" fill="currentColor"></rect>
+              <rect class="exi-bar" x="20" y="33" width="9" height="22" rx="4.5" fill="currentColor"></rect>
+              <rect class="exi-bar" x="33" y="24" width="9" height="31" rx="4.5" fill="currentColor"></rect>
+              <path
+                class="exi-arc"
+                d="M10 38 C24 17 40 14 47 14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3.4"
+                stroke-linecap="round"
+              ></path>
+              <circle class="exi-dot" cx="52" cy="13" r="6.4" fill="currentColor"></circle></svg></span
+          ><span class="exi-wordmark" style="font-size: 1.75rem" aria-label="Eximio"
+            >e<span class="x">x</span>imio</span
+          >
+        </p>
+        <div class="sp-card">
+          <div class="sp-ic" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 8v5M12 16.5h.01"></path>
+              <circle cx="12" cy="12" r="9"></circle>
+            </svg>
+          </div>
+          <h1 class="sp-title" id="sp-title" tabindex="-1">No pudimos entrar</h1>
+          <p class="sp-body">
+            Algo falló al abrir Eximio. Prueba de nuevo. Si sigue, cierra esta pestaña y vuelve a entrar.
+          </p>
+          <button type="button" class="btn-primary sp-btn" id="sp-retry"><span>Reintentar</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="app" class="hidden flex flex-col min-h-screen max-w-2xl mx-auto">
+      <header
+        class="sticky top-0 z-10 px-4 py-3 flex items-center justify-between"
+        style="background: var(--surface); border-bottom: 1px solid var(--border)"
+      >
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="exi-mark" style="width: 26px; height: 26px; display: inline-flex">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64"
+                width="100%"
+                height="100%"
+                role="img"
+                aria-label="Eximio"
+              >
+                <rect class="exi-bar" x="7" y="42" width="9" height="13" rx="4.5" fill="currentColor"></rect>
+                <rect class="exi-bar" x="20" y="33" width="9" height="22" rx="4.5" fill="currentColor"></rect>
+                <rect class="exi-bar" x="33" y="24" width="9" height="31" rx="4.5" fill="currentColor"></rect>
+                <path
+                  class="exi-arc"
+                  d="M10 38 C24 17 40 14 47 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                ></path>
+                <circle class="exi-dot" cx="52" cy="13" r="6.4" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span class="exi-wordmark" style="font-size: 1.15rem">e<span class="x">x</span>imio</span>
+          </div>
+          <p id="header-user" class="text-xs" style="color: var(--muted)"></p>
+        </div>
+        <div class="flex items-center gap-2"></div>
+      </header>
+
+      <main id="page-content" class="flex-1 overflow-y-auto pb-24 px-4 pt-4"></main>
+
+      <nav
+        class="fixed bottom-0 left-0 right-0 border-t flex justify-around max-w-2xl mx-auto"
+        style="background: var(--surface); border-color: var(--border)"
+      >
+        <button class="nav-btn flex-1 py-3 flex flex-col items-center gap-0.5" data-page="home">
+          <span class="text-xl">📊</span><span class="text-xs">Inicio</span>
+        </button>
+
+        <div class="nav-fab-slot">
+          <button type="button" id="btn-add-expense" class="nav-fab" aria-label="Cargar un gasto">+</button>
+          <span class="nav-fab-lab" aria-hidden="true">Cargar</span>
+        </div>
+
+        <button class="nav-btn flex-1 py-3 flex flex-col items-center gap-0.5" data-page="more">
+          <span class="text-xl">☰</span><span class="text-xs">Más</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="/js/bundle.js?v=1"></script>
+  </body>
+</html>

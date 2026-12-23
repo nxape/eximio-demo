@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Eximio app icon">
+  
+  <rect x="0" y="0" width="120" height="120" rx="28" fill="#E9F2EE"></rect>
+  <g transform="translate(28 28) scale(1)" fill="#0C6E51" stroke="#0C6E51">
+    <rect x="7" y="42" width="9" height="13" rx="4.5" stroke="none"></rect>
+    <rect x="20" y="33" width="9" height="22" rx="4.5" stroke="none"></rect>
+    <rect x="33" y="24" width="9" height="31" rx="4.5" stroke="none"></rect>
+    <path d="M10 38 C24 17 40 14 47 14" fill="none" stroke-width="3.4" stroke-linecap="round"></path>
+    <circle cx="52" cy="13" r="6.4" stroke="none"></circle>
+  </g>
+</svg>
